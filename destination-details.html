@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>travelLocal - Destination Details</title>
+    <link rel="stylesheet" href="css/travel.css">
+</head>
+
+<body class="travel-page details-page">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="topbar">
+        <a href="index.html" class="brand">
+            <svg class="brand-globe-svg" viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="18" r="15.5"></circle>
+                <path d="M9.2 5.2c-.8 2.4-1.3 5.2-.6 7.8.6 2.2 2.4 3.4 4.1 4.4 1.3.8 1.5 2-.3 2.5-1.6.4-1.8 2-.5 3.1 1.4 1.2 3.4 1.4 4.5 2.9 1 1.4.4 3.4-.5 4.8"></path>
+                <path d="M18.8 14.8c-1.8-.3-3.5.7-3.8 2.4-.3 1.7.8 3.1 2.2 4.1 1.1.8 1.3 2.3.5 3.5-.7 1-.2 2.2 1 2.4 1.5.2 2.7-1.1 3.1-2.6.5-1.9.1-4.2-.8-6-.7-1.5-.8-3.5-2.2-3.8z"></path>
+                <path d="M21.8 3.2c-.4 2.2-.3 4.6.4 6.7.6 1.8 2.3 2.4 3.8 1.7 1.2-.6 2.3-.1 2.8 1.1.7 1.8.4 4.1-.3 6-.6 1.6-1.4 3.1-1.9 4.7-.4 1.3-.3 2.8.2 4.1"></path>
+                <path d="M28.2 19.6c1.5.3 2.8 1.3 3.4 2.7"></path>
+            </svg>
+            <span class="brand-text">
+                <span class="brand-travel">trave</span><span class="brand-local">Local</span>
+            </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main Navigation">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="article.html">Blog</a>
+            <a href="destinations.html" class="active">Destination</a>
+            <a href="foodhunting.html">Food</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="destinations.html" class="nav-search-link" aria-label="Search destinations">
+                <span>Search</span>
+                <svg class="search-icon-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                </svg>
+            </a>
+
+            <a href="dashboard.html" class="user-icon" aria-label="My profile">
+                <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+                    <circle cx="14" cy="14" r="12.2" fill="none" stroke="currentColor" stroke-width="2.3"></circle>
+                    <defs>
+                        <clipPath id="profileClip">
+                            <circle cx="14" cy="14" r="11.1"></circle>
+                        </clipPath>
+                    </defs>
+                    <g clip-path="url(#profileClip)">
+                        <circle cx="14" cy="10.8" r="4.3" fill="currentColor"></circle>
+                        <path d="M4.5 25.5c0-4.6 4.2-7.8 9.5-7.8s9.5 3.2 9.5 7.8z" fill="currentColor"></path>
+                    </g>
+                </svg>
+            </a>
+
+            <a href="#logout" class="logout-link">LogOut</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="details-container">
+
+        <a href="destinations.html" class="back-link">
+            ← Back to Destinations
+        </a>
+
+        <p id="detailsError" hidden>
+            Destination not found. Please return to the destination page.
+        </p>
+
+        <div id="detailsContent" hidden>
+
+            <!-- Destination Information -->
+
+            <section class="details-hero details-panel">
+
+                <img id="detailImage" alt="Destination photo">
+
+                <div class="destination-info">
+
+                    <div class="detail-tags">
+                        <span>Perak</span>
+                        <span id="detailCategory"></span>
+                    </div>
+
+                    <h1 id="detailName"></h1>
+
+                    <p id="detailLocation" class="detail-location"></p>
+
+                    <p class="detail-rating">
+                        <span class="gold-star">★</span>
+                        <span id="averageRating">No reviews yet</span>
+                    </p>
+
+                    <p id="detailDescription"></p>
+
+                </div>
+
+            </section>
+
+            <!-- Highlights and Visitor Information -->
+
+            <div class="details-row">
+
+                <section class="details-panel">
+
+                    <h2>Highlights</h2>
+
+                    <div class="highlight-grid" id="detailHighlights">
+                    </div>
+
+                </section>
+
+                <section class="details-panel">
+
+                    <h2>Plan Your Visit</h2>
+
+                    <div class="visit-info">
+
+                        <div>
+                            <span>🕒 Opening Hours</span>
+                            <strong id="detailHours"></strong>
+                        </div>
+
+                        <div>
+                            <span>🎟 Entrance Fee</span>
+                            <strong id="detailFee"></strong>
+                        </div>
+
+                        <a id="directionsButton"
+                           class="details-button"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            📍 Get Directions
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Reviews -->
+
+            <div class="details-row">
+
+                <section class="details-panel">
+
+                    <h2>Visitor Reviews</h2>
+
+                    <div id="visitorReviews">
+                        <p>Be the first to review.</p>
+                    </div>
+
+                </section>
+
+                <section class="details-panel">
+
+                    <h2>Share Your Experience</h2>
+
+                    <form id="reviewForm">
+
+                        <div class="star-rating" aria-label="Select rating">
+                            <button type="button" data-rating="1"
+                                    aria-label="1 star">☆</button>
+                            <button type="button" data-rating="2"
+                                    aria-label="2 stars">☆</button>
+                            <button type="button" data-rating="3"
+                                    aria-label="3 stars">☆</button>
+                            <button type="button" data-rating="4"
+                                    aria-label="4 stars">☆</button>
+                            <button type="button" data-rating="5"
+                                    aria-label="5 stars">☆</button>
+                        </div>
+
+                        <textarea id="reviewText"
+                                  placeholder="Write your review here..."
+                                  aria-label="Your review"
+                                  maxlength="500"
+                                  required></textarea>
+
+                        <button type="submit" class="details-button">
+                            Submit Review
+                        </button>
+
+                        <p id="reviewMessage" role="status"></p>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="js/travel.js"></script>
+
+</body>
+</html>
